@@ -27,6 +27,12 @@ public class Plantilla {
         if (empleado == null) {
             throw new IllegalArgumentException("No se puede contratar un empleado nulo");
         }
+        for (Empleado empleado2 : empleados) {
+        	if (empleado.getDni().equals(empleado2.getDni())) {
+            	throw new IllegalArgumentException("El empleado con DNI 11111111H ya está contratado");
+            }
+        }
+        
         empleados.add(empleado);
     }
 
