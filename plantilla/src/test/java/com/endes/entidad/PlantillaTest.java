@@ -2,6 +2,8 @@ package com.endes.entidad;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
@@ -36,5 +38,33 @@ class PlantillaTest {
 
         // Verificar el mensaje de la excepción
         assertEquals("El empleado con DNI 11111111H ya está contratado", ex.getMessage());
+    }
+    
+    
+    @Test
+    void testContratarEmpleado() {
+    	Empleado tecnico1 = new Tecnico("11111111H", "Alejandro", "Fernández", 1000.0, 1);
+    	Plantilla plantilla1 = new Plantilla();
+    	
+    	plantilla1.contratarEmpleado(tecnico1);
+   
+    	String resultadoEsperado = "Alejandro";
+    	String resultado = plantilla1.getEmpleadosPorNombre("Alejandro").get(0).getNombre();
+    	
+    	
+    	assertEquals(resultadoEsperado, resultado);
+    }
+ 
+    @Test
+    void testgetEmpleadosPorNombre() {
+    	Empleado tecnico1 = new Tecnico("11111111T", "Pepe", "Hernández", 2000.0, 2);
+    	Plantilla plantilla1 = new Plantilla();
+    	
+    	plantilla1.contratarEmpleado(tecnico1);
+    	
+    	String resultadoEsperado = "11111111T";
+    	String resultado = plantilla1.getEmpleadosPorNombre("Pepe").get(0).getDni();
+    	
+    	assertEquals(resultadoEsperado, resultado);
     }
 }
