@@ -15,6 +15,8 @@ public class Tecnico extends Empleado {
      * @param sueldoBase Sueldo base del técnico.
      * @param categoria  Nivel de categoría (debe ser mayor o igual a 1).
      * @throws IllegalArgumentException Si la categoría es menor que 1.
+     * @author Adrián
+     * 
      */
     public Tecnico(String dni, String nombre, String apellidos, Double sueldoBase, int categoria) {
         super(dni, nombre, apellidos, sueldoBase);
@@ -26,8 +28,9 @@ public class Tecnico extends Empleado {
 
     /**
      * Obtiene la categoría del técnico.
-     *
+     * 
      * @return Categoría del técnico.
+     * 
      */
     public int getCategoria() {
         return categoria;
